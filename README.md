@@ -79,6 +79,7 @@ offering them is that they look like themselves.
 ## Layout
 
 ```
+resume-source/         the résumé .docx — edit this one, then regenerate
 public/                the résumé PDF, served as a real file
 lib/data/resume.ts     every résumé fact, typed — nothing is hardcoded in the UI
 lib/data/files.ts      the virtual file system; each entry is a real route
@@ -125,5 +126,12 @@ things to do before putting the link on a résumé:
    that value drives `metadataBase`, the sitemap, and the JSON-LD.
 2. Add Vercel Analytics if you want to know which commands people actually run.
 
-When the résumé changes, replace `public/Krishna_Dixit_Resume.pdf` and update
-`lib/data/resume.ts` to match. The site and the PDF must never disagree.
+## Updating the résumé
+
+`resume-source/Krishna_Dixit_Resume.docx` is the source. Edit it there, export to
+`public/Krishna_Dixit_Resume.pdf`, then update `lib/data/resume.ts` so the site
+matches. `/resume` renders `resumeSkills` verbatim for exactly this reason — the
+page and the download cannot drift apart.
+
+Keep it to one page. The header block and the space above each section rule are
+already tuned to make that fit; adding a line usually means reclaiming one.
