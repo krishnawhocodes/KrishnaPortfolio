@@ -6,11 +6,9 @@ import {
   certifications,
   education,
   experience,
-  fundamentals,
-  languages,
   profile,
   projects,
-  skillGroups,
+  resumeSkills,
 } from "@/lib/data/resume";
 
 import { EmailLink, PrintButton } from "./ResumeActions";
@@ -72,10 +70,6 @@ export default function ResumePage() {
           </p>
         </header>
 
-        <Section title="Career Objective">
-          <p className="cv-p">{profile.objective}</p>
-        </Section>
-
         <Section title="Education">
           <div className="cv-row">
             <strong>{education.institution}</strong>
@@ -98,15 +92,11 @@ export default function ResumePage() {
         </Section>
 
         <Section title="Technical Skills">
-          {skillGroups.map((g) => (
-            <p className="cv-skill" key={g.slug}>
+          {resumeSkills.map((g) => (
+            <p className="cv-skill" key={g.label}>
               <strong>{g.label}:</strong> {g.items.join(", ")}
             </p>
           ))}
-          <p className="cv-skill">
-            <strong>Programming &amp; CS Fundamentals:</strong> {languages.join(", ")},{" "}
-            {fundamentals.join(", ")}
-          </p>
         </Section>
 
         <Section title="Work Experience">
@@ -170,7 +160,7 @@ export default function ResumePage() {
 
         <footer className="cv-foot">
           <p>
-            This page mirrors the PDF exactly.{" "}
+            Same content as the PDF, section for section.{" "}
             <a href={profile.resumePdf} download={profile.resumeFileName}>
               Download the original (one page, PDF)
             </a>{" "}

@@ -26,8 +26,6 @@ export const profile = {
   resumeFileName: "Krishna_Dixit_Resume.pdf",
   startedAt: "2023-09-01",
   tagline: "Computer Science undergraduate shipping AI systems end to end.",
-  objective:
-    "Computer Science undergraduate (graduating May 2027) with hands-on experience applying machine learning, NLP-adjacent techniques, and LLM integration to real applications. Strong Python foundation, coursework in Machine Learning and mathematics, and a track record of shipping AI-powered projects end-to-end. Seeking to build a career in Generative AI engineering.",
   availability:
     "Rivaem contract completed August 2026. Open to internships now, full-time from June 2027.",
 } as const;
@@ -178,6 +176,19 @@ export type SkillGroup = {
 
 export const skillGroups: readonly SkillGroup[] = [
   {
+    slug: "document-ai",
+    file: "document-ai.py",
+    lang: "python",
+    label: "NLP-Adjacent & Document AI",
+    blurb: "Pulling structure out of documents that were never meant to be parsed.",
+    items: [
+      "OCR (Tesseract)",
+      "PDF/text extraction (PyMuPDF)",
+      "Rule-based validation",
+      "Structured data extraction from unstructured text",
+    ],
+  },
+  {
     slug: "ml-and-ai",
     file: "ml-and-ai.py",
     lang: "python",
@@ -192,19 +203,6 @@ export const skillGroups: readonly SkillGroup[] = [
       "Data preprocessing",
       "Time-series forecasting (Prophet)",
       "LLM integration (GPT-based)",
-    ],
-  },
-  {
-    slug: "document-ai",
-    file: "document-ai.py",
-    lang: "python",
-    label: "NLP-Adjacent & Document AI",
-    blurb: "Pulling structure out of documents that were never meant to be parsed.",
-    items: [
-      "OCR (Tesseract)",
-      "PDF/text extraction (PyMuPDF)",
-      "Rule-based validation",
-      "Structured data extraction from unstructured text",
     ],
   },
   {
@@ -250,20 +248,78 @@ export const skillGroups: readonly SkillGroup[] = [
   },
 ];
 
-export const languages = [
-  "Python",
-  "Java",
-  "JavaScript",
-  "TypeScript",
-  "Kotlin",
-  "SQL",
-] as const;
-
-export const fundamentals = [
-  "OOP",
-  "Data Structures",
-  "Algorithms",
-  "Complexity analysis",
+/**
+ * The TECHNICAL SKILLS block exactly as the PDF lists it — same five lines,
+ * same order, same membership. /resume renders this so the page and the
+ * download can never drift apart. `skillGroups` above is a separate concern:
+ * it is how the explorer files the same material by language.
+ */
+export const resumeSkills = [
+  {
+    label: "Programming & CS Fundamentals",
+    items: [
+      "Python",
+      "Java",
+      "JavaScript",
+      "TypeScript",
+      "Kotlin",
+      "SQL",
+      "OOP",
+      "Data Structures",
+      "Algorithms",
+      "complexity analysis",
+    ],
+  },
+  {
+    label: "NLP-Adjacent & Document AI",
+    items: [
+      "OCR (Tesseract)",
+      "PDF/text extraction (PyMuPDF)",
+      "rule-based validation",
+      "structured data extraction from unstructured text",
+    ],
+  },
+  {
+    label: "Machine Learning & AI",
+    items: [
+      "Python",
+      "Scikit-learn",
+      "model evaluation",
+      "multi-label classification",
+      "feature engineering",
+      "data preprocessing",
+      "time-series forecasting (Prophet)",
+      "LLM integration (GPT-based)",
+    ],
+  },
+  {
+    label: "Backend & APIs",
+    items: [
+      "Node.js",
+      "Express.js",
+      "FastAPI",
+      "Flask",
+      "RESTful APIs",
+      "JWT",
+      "OAuth 2.0",
+      "API design",
+    ],
+  },
+  {
+    label: "Databases & Tools",
+    items: [
+      "MongoDB",
+      "PostgreSQL",
+      "MySQL",
+      "Git",
+      "GitHub",
+      "Docker",
+      "AWS (EC2, S3)",
+      "Linux/Bash",
+      "Postman",
+      "Agile/Scrum",
+    ],
+  },
 ] as const;
 
 export type Achievement = {

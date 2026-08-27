@@ -4,8 +4,8 @@ import {
   commits,
   profile,
   projects,
+  resumeSkills,
   skillEdges,
-  skillGroups,
 } from "./data/resume";
 import { THEMES, type ThemeId } from "./themes";
 import type { ActivityView, PanelTab, TermLine } from "./store";
@@ -160,12 +160,10 @@ export function runCommand(raw: string): CommandResult {
         return wrap([{ t: "block", block: "skills" }]);
       }
       return wrap([
-        ...skillGroups.flatMap((g) => [
+        ...resumeSkills.flatMap((g) => [
           out(g.label, "accent"),
           out("  " + g.items.join(" · ")),
         ]),
-        out("Languages", "accent"),
-        out("  Python · Java · JavaScript · TypeScript · Kotlin · SQL"),
         gap(),
         out("skills --projects  maps each one to the work it shipped in", "dim"),
       ]);
@@ -432,15 +430,7 @@ export const TERM_STATS = {
 };
 
 /** Résumé order, used to break ties without inventing a competence ranking. */
-const RESUME_ORDER: string[] = [
-  ...skillGroups.flatMap((g) => [...g.items]),
-  "Python",
-  "Java",
-  "JavaScript",
-  "TypeScript",
-  "Kotlin",
-  "SQL",
-];
+const RESUME_ORDER: string[] = resumeSkills.flatMap((g) => [...g.items]);
 
 function resumeRank(skill: string) {
   const i = RESUME_ORDER.findIndex(
